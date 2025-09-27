@@ -1,0 +1,30 @@
+<!-- Guarda como obtener-ubicacion.html y comparte el enlace -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Enviar ubicación por WhatsApp</title></head>
+<body>
+  <h3>Enviar ubicación por WhatsApp</h3>
+  <p>Haz clic y acepta compartir tu ubicación; luego se abrirá WhatsApp para enviar las coordenadas.</p>
+  <button id="send">Enviar mi ubicación por WhatsApp</button>
+
+  <script>
+    document.getElementById('send').addEventListener('click', function(){
+      if (!navigator.geolocation) {
+        alert('Geolocalización no soportada en este navegador.');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(function(pos){
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const text = encodeURIComponent('Mi ubicación: https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lon);
+        // Reemplaza PHONE por número destino en formato internacional sin + (o deja phone vacío para pedir al usuario seleccionar contacto)
+        const phone = '5213310000000';
+        const url = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + text;
+        window.open(url, '_blank');
+      }, function(err){
+        alert('No se pudo obtener la ubicación. Revisa permisos o intenta manualmente.');
+      });
+    });
+  </script>
+</body>
+</html>
